@@ -1,176 +1,152 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uk">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#030405">
-  <title>Для тебя 🤍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160914">
+  <title>Для Лілічки 💗</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    *{box-sizing:border-box}
-    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030405;color:#fff;font-family:Arial,Helvetica,sans-serif}
-    body{min-height:100dvh}
-    #app{position:relative;width:100%;height:100dvh;min-height:420px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#101414 0%,#050607 43%,#020203 100%)}
-    canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-    .top{position:absolute;top:max(26px,env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:clamp(24px,6vw,34px);font-weight:500;letter-spacing:.02em;text-shadow:0 0 16px #fff3;pointer-events:none}
-    .intro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;z-index:2;transition:opacity .8s,transform .8s}
-    .intro.hide{opacity:0;transform:scale(.94);pointer-events:none}
-    .intro-heart{font-size:76px;color:#ff3d61;text-shadow:0 0 12px #ff315c,0 0 35px #ff174f;animation:pulse 1.5s infinite}
-    .open{border:1px solid #ffffff38;background:#222326;color:white;border-radius:15px;padding:17px 54px;font-size:22px;font-weight:700;letter-spacing:.03em;box-shadow:0 8px 30px #0008;cursor:pointer}
-    .open:active{transform:scale(.97)}
-    .hint{font-size:13px;color:#a6a6aa;letter-spacing:.08em}
-    .replay{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:3;border:1px solid #ffffff2a;background:#17181bd9;color:#eee;border-radius:30px;padding:10px 18px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .5s}
-    .replay.show{opacity:1;pointer-events:auto}
-    .signature{position:absolute;bottom:calc(max(62px,env(safe-area-inset-bottom) + 52px));left:0;right:0;text-align:center;color:#e8fff8;font-size:clamp(15px,4vw,19px);letter-spacing:.08em;text-shadow:0 0 14px #61ffd8;opacity:0;transition:opacity 1.5s;pointer-events:none}
-    .signature.show{opacity:1}
-    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #fff7fb;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(119, 31, 74, .48), transparent 48%),
+        radial-gradient(ellipse at 15% 85%, rgba(91, 24, 62, .28), transparent 42%),
+        linear-gradient(145deg, #100811, #210d1c 55%, #100811);
+    }
+    #app {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 100svh;
+      width: 100%;
+      padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+      isolation: isolate;
+    }
+    .glow {
+      position: absolute; z-index: -1; width: min(78vw, 430px); aspect-ratio: 1;
+      border-radius: 50%; background: #e83c83; filter: blur(100px); opacity: .14;
+      animation: breathe 5s ease-in-out infinite;
+    }
+    .sparkles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+    .sparkle {
+      position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ffd9e8;
+      box-shadow: 0 0 12px 3px #ff8fba; opacity: 0;
+      animation: float 6s ease-in-out infinite;
+    }
+    .card {
+      width: min(100%, 430px);
+      min-height: min(650px, calc(100svh - 48px));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; padding: 42px 25px 38px; text-align: center;
+      border: 1px solid rgba(255, 213, 230, .23);
+      border-radius: 30px;
+      background: linear-gradient(155deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
+      box-shadow: 0 25px 80px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+    }
+    .eyebrow {
+      margin: 0 0 22px; color: #f3b7ce; font: 600 11px/1.4 Arial, sans-serif;
+      letter-spacing: .28em; text-transform: uppercase;
+    }
+    .heart-wrap { width: 190px; height: 175px; display: grid; place-items: center; margin: 0 auto 25px; }
+    .heart {
+      color: #ff6a9e; font-size: 145px; line-height: 1;
+      text-shadow: 0 0 12px rgba(255,85,145,.7), 0 0 38px rgba(255,54,125,.45), 0 0 80px rgba(255,54,125,.22);
+      animation: heartbeat 1.65s ease-in-out infinite;
+      transform-origin: center;
+    }
+    h1 {
+      margin: 0; max-width: 100%; font-size: clamp(27px, 7vw, 37px);
+      line-height: 1.28; font-weight: 500; letter-spacing: -.025em;
+      text-wrap: balance;
+    }
+    .message { color: #ffe0eb; }
+    .tiny-line { width: 54px; height: 1px; margin: 24px auto 19px; background: linear-gradient(90deg, transparent, #f7a8c6, transparent); }
+    .sub { margin: 0; color: #d7aabd; font: 13px/1.6 Arial, sans-serif; letter-spacing: .06em; }
+    .open {
+      margin-top: 35px; border: 1px solid rgba(255,220,234,.42); border-radius: 999px;
+      padding: 15px 34px; min-width: 174px; color: #fff8fb; background: linear-gradient(135deg,#bd376b,#8d2859);
+      box-shadow: 0 8px 28px rgba(219,55,119,.28); font: 600 13px Arial,sans-serif;
+      letter-spacing: .16em; cursor: pointer; transition: transform .2s, filter .2s;
+    }
+    .open:active { transform: scale(.97); filter: brightness(1.12); }
+    .hidden { display: none !important; }
+    .replay {
+      position: absolute; bottom: 17px; border: 0; background: transparent;
+      color: #d9a8bc; font: 12px Arial,sans-serif; letter-spacing: .05em; cursor: pointer;
+    }
+    .final { animation: reveal 1.1s ease both; }
+    @keyframes heartbeat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.08); } 28% { transform: scale(1); } 42% { transform: scale(1.055); } 58% { transform: scale(1); } }
+    @keyframes breathe { 0%,100% { transform: scale(.9); opacity: .12; } 50% { transform: scale(1.12); opacity: .22; } }
+    @keyframes float { 0% { transform: translateY(20px) scale(.5); opacity: 0; } 25% { opacity: .85; } 75% { opacity: .65; } 100% { transform: translateY(-70px) scale(1.2); opacity: 0; } }
+    @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-height: 600px) {
+      .card { min-height: calc(100svh - 28px); padding: 25px 20px; }
+      .heart-wrap { width: 140px; height: 125px; margin-bottom: 12px; }
+      .heart { font-size: 110px; }
+      .eyebrow { margin-bottom: 10px; }
+      .open { margin-top: 20px; }
+      .tiny-line { margin: 15px auto 12px; }
+    }
   </style>
 </head>
 <body>
-<div id="app">
-  <canvas id="scene"></canvas>
-  <div class="top">для тебя<span style="color:#ff5472"> ♡</span></div>
-  <div class="intro" id="intro">
-    <div class="intro-heart">♥</div>
-    <button class="open" id="open">ОТКРЫТЬ</button>
-    <div class="hint">маленькое чудо для тебя</div>
-  </div>
-  <div class="signature" id="signature">Лиличка, я тебя люблю ♥</div>
-  <button class="replay" id="replay">Посмотреть ещё раз ↻</button>
-</div>
-<script>
-(() => {
-  const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
-  const intro=document.getElementById('intro'),signature=document.getElementById('signature'),replay=document.getElementById('replay');
-  const words=['я тебя люблю','люблю','love you','te amo','ich liebe dich','je t’aime','кохаю','люблю тебя','сенi сүйемін'];
-  let W=0,H=0,dpr=1,particles=[],gold=[],started=false,startAt=0,raf=0;
-  const rand=(a,b)=>a+Math.random()*(b-a);
-  function resize(){
-    dpr=Math.min(devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;
-    canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-    makeParticles();
-  }
-  function heartPoint(t,s){
-    return {x:16*Math.pow(Math.sin(t),3)*s,y:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s};
-  }
-  function inHeart(x,y){
-    const xx=x/1.05, yy=y/1.05;
-    const a=xx*xx+yy*yy-1;
-    return a*a*a-xx*xx*yy*yy*yy<=0;
-  }
-  function makeParticles(){
-    particles=[];gold=[];
-    const scale=Math.min(W/390,H/760);
-    const count=Math.floor(Math.min(1900,Math.max(700,W*H/330)));
-    const heartS=Math.min(W*.012,H*.0065)*.98;
-    for(let i=0;i<count;i++){
-      let x,y,tries=0;
-      do{x=rand(-1.35,1.35);y=rand(-1.2,1.2);tries++}while(!inHeart(x,y)&&tries<100);
-      const p=heartPoint(rand(0,Math.PI*2),heartS);
-      // Fill the heart with a dense field of points using its normalized interior.
-      const hx=x*heartS*15.5,hy=y*heartS*14;
-      particles.push({hx,hy,tx:0,ty:0,seed:rand(0,100),size:rand(1.1,2.2),word:words[i%words.length],hue:rand(-8,12)});
-    }
-    const treeCount=Math.floor(count*1.35),treeH=Math.min(H*.56,W*.78),treeW=treeH*.72;
-    for(let i=0;i<treeCount;i++){
-      const yy=rand(0,1), half=(.035+yy*.49)*treeW;
-      const xx=rand(-half,half);
-      const edge=Math.abs(xx)/half;
-      const p=particles[i%particles.length];
-      // target a conical fir with softly irregular branches
-      p.tx=xx;
-      p.ty=-treeH*.43+yy*treeH;
-    }
-    // More independent particles for the fir so its shape stays full.
-    const tree=[];
-    for(let i=0;i<treeCount;i++){
-      const yy=rand(0,1),half=(.025+yy*.5)*treeW,xx=rand(-half,half);
-      tree.push({x:xx,y:-treeH*.43+yy*treeH,seed:rand(0,100),size:rand(1,2.3),word:words[i%words.length]});
-    }
-    particles=particles.map((p,i)=>({...p,tree:tree[i%tree.length]}));
-    for(let i=0;i<95;i++)gold.push({angle:rand(0,Math.PI*2),radius:rand(.35,.8),phase:rand(0,7),size:rand(1.5,3.8),speed:rand(.15,.5)});
-  }
-  function textParticle(p,x,y,t,mode){
-    const tw=Math.max(10,Math.min(16,W/25));
-    ctx.font=`600 ${tw}px monospace`;
-    const flicker=.65+.35*Math.sin(t*.004+p.seed);
-    if(mode==='heart'){
-      ctx.fillStyle=`rgba(${245+Math.round(p.hue)},${45+Math.round(p.hue)},${95+Math.round(p.hue)},${flicker})`;
-      ctx.shadowColor='#ff315f';ctx.shadowBlur=8;
-    }else{
-      const bright=.55+.45*Math.sin(t*.003+p.seed);
-      ctx.fillStyle=`rgba(100,255,207,${.42+bright*.58})`;ctx.shadowColor='#35ffd0';ctx.shadowBlur=6;
-    }
-    ctx.fillText(p.word,x,y);ctx.shadowBlur=0;
-  }
-  function draw(t){
-    ctx.clearRect(0,0,W,H);
-    if(!started){raf=requestAnimationFrame(draw);return}
-    const elapsed=t-startAt,centerX=W/2,centerY=H*.49;
-    const heartDuration=2600,moveDuration=1500,treeDuration=2600;
-    const phase=elapsed<heartDuration?0:elapsed<heartDuration+moveDuration?1:elapsed<heartDuration+moveDuration+treeDuration?2:3;
-    const move= Math.max(0,Math.min(1,(elapsed-heartDuration)/moveDuration));
-    const treeProgress=Math.max(0,Math.min(1,(elapsed-heartDuration-moveDuration)/treeDuration));
-    const ease=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
-    const m=ease(move),grow=ease(treeProgress);
-    const heartY=H*.49,treeY=H*.53;
-    if(phase===0){
-      const pulse=1+.025*Math.sin(t*.004);
-      for(const p of particles){
-        const x=centerX+p.hx*pulse,y=heartY+p.hy*pulse;
-        textParticle(p,x,y,t,'heart');
+  <main id="app">
+    <div class="glow"></div>
+    <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+    <section class="card" aria-live="polite">
+      <p class="eyebrow">маленька листівка для тебе</p>
+      <div class="heart-wrap"><div class="heart" aria-hidden="true">♥</div></div>
+      <div id="intro">
+        <h1>Є дещо особливе<br>саме для тебе…</h1>
+        <button class="open" id="open" type="button">ВІДКРИТИ 💗</button>
+      </div>
+      <div id="final" class="hidden final">
+        <h1 class="message">лілічка я тебе люблю💗💗💗</h1>
+        <div class="tiny-line"></div>
+        <p class="sub">дуже-дуже сильно 🤍</p>
+      </div>
+      <button class="replay hidden" id="replay" type="button">переглянути ще раз ↻</button>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const intro = document.getElementById('intro');
+      const final = document.getElementById('final');
+      const open = document.getElementById('open');
+      const replay = document.getElementById('replay');
+      const sparkles = document.getElementById('sparkles');
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('i');
+        dot.className = 'sparkle';
+        dot.style.left = `${5 + Math.random() * 90}%`;
+        dot.style.top = `${8 + Math.random() * 84}%`;
+        dot.style.animationDelay = `${Math.random() * 6}s`;
+        dot.style.animationDuration = `${4.5 + Math.random() * 4}s`;
+        sparkles.appendChild(dot);
       }
-    }else{
-      const heartScale=1-m;
-      for(const p of particles){
-        const hx=centerX+p.hx*heartScale,hy=heartY+p.hy*heartScale;
-        const tx=centerX+p.tree.x,ty=treeY+p.tree.y*grow;
-        const x=hx+(tx-hx)*m,y=hy+(ty-hy)*m;
-        if(m<.98)textParticle(p,x,y,t,'heart');
-        if(m>.12)textParticle(p,tx,ty,t,'tree');
+      function showCard() {
+        intro.classList.add('hidden');
+        final.classList.remove('hidden');
+        replay.classList.remove('hidden');
       }
-      // Red heart topper
-      if(m>.72){
-        const a=Math.min(1,(m-.72)/.28);
-        const topY=treeY-Math.min(H*.56,W*.78)*.43;
-        ctx.save();ctx.globalAlpha=a;ctx.translate(centerX,topY-18);ctx.scale(1+.05*Math.sin(t*.005),1+.05*Math.sin(t*.005));
-        ctx.font=`${Math.min(55,W*.13)}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#ff315c';ctx.shadowBlur=24;ctx.fillStyle='#ff3b60';ctx.fillText('♥',0,0);ctx.restore();
+      function reset() {
+        final.classList.add('hidden');
+        replay.classList.add('hidden');
+        intro.classList.remove('hidden');
       }
-      if(phase===3){
-        const treeH=Math.min(H*.56,W*.78),r=treeH*.58;
-        for(const g of gold){
-          const a=g.angle+t*.00015*g.speed;
-          const x=centerX+Math.cos(a)*r*g.radius*1.2;
-          const y=treeY-treeH*.38+Math.sin(a)*r*g.radius*1.5;
-          const twinkle=.35+.65*(.5+.5*Math.sin(t*.006+g.phase));
-          ctx.beginPath();ctx.fillStyle=`rgba(255,211,89,${twinkle})`;ctx.shadowColor='#ffc83d';ctx.shadowBlur=12;ctx.arc(x,y,g.size*twinkle,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-        }
-        // Warm little lights dotted through the tree
-        for(let i=0;i<55;i++){
-          const yy=(i/55),half=(.025+yy*.5)*treeH*.72;
-          const xx=Math.sin(i*12.989)*half*.88;
-          const x=centerX+xx,y=treeY-treeH*.43+yy*treeH;
-          const a=.3+.7*(.5+.5*Math.sin(t*.005+i*1.7));
-          ctx.beginPath();ctx.fillStyle=`rgba(255,211,100,${a})`;ctx.shadowColor='#ffd15a';ctx.shadowBlur=10;ctx.arc(x,y,1.3+a*1.5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-        }
-      }
-    }
-    raf=requestAnimationFrame(draw);
-  }
-  function play(){
-    cancelAnimationFrame(raf);started=true;startAt=performance.now();
-    intro.classList.add('hide');signature.classList.remove('show');replay.classList.remove('show');
-    raf=requestAnimationFrame(draw);
-    setTimeout(()=>{signature.classList.add('show');replay.classList.add('show')},6800);
-  }
-  document.getElementById('open').addEventListener('click',play);
-  replay.addEventListener('click',play);
-  window.addEventListener('resize',resize);
-  resize();
-  const tg=window.Telegram?.WebApp;
-  if(tg){tg.ready();tg.expand();tg.setHeaderColor('#030405');tg.setBackgroundColor('#030405');}
-  raf=requestAnimationFrame(draw);
-})();
-</script>
+      open.addEventListener('click', showCard);
+      replay.addEventListener('click', reset);
+      const tg = window.Telegram?.WebApp;
+      if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor('#160914'); tg.setBackgroundColor('#160914'); }
+    })();
+  </script>
 </body>
 </html>
